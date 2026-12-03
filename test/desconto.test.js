@@ -18,3 +18,9 @@ test('recusa desconto fora de 0 a 100%', () => {
   assert.throws(() => aplicarDesconto(100, 120), RangeError);
   assert.throws(() => aplicarDesconto(100, -5), RangeError);
 });
+
+test('bolsista integral não paga mensalidade', async () => {
+  const { valorComBolsa } = await import('../src/desconto.js');
+  assert.equal(valorComBolsa(350, true), 0);
+  assert.equal(valorComBolsa(350, false), 350);
+});

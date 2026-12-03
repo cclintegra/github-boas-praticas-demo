@@ -16,3 +16,5 @@ export function descontoProgressivo(valor, disciplinas) {
   const faixa = FAIXAS.find((f) => disciplinas >= f.minimo);
   return aplicarDesconto(valor, faixa.percentual);
 }
+
+// TODO desconto bolsista

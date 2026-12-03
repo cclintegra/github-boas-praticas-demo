@@ -10,3 +10,12 @@ export function aplicarDesconto(valor, percentual) {
   }
   return Math.round((valor - (valor * percentual) / 100) * 100) / 100;
 }
+
+/**
+ * Alunos bolsistas integrais não pagam mensalidade.
+ * @param {number} valor
+ * @param {boolean} bolsistaIntegral
+ */
+export function valorComBolsa(valor, bolsistaIntegral) {
+  return bolsistaIntegral ? 0 : valor;
+}

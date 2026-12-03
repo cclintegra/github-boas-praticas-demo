@@ -2,8 +2,11 @@
  * Aplica um desconto percentual a um valor.
  * @param {number} valor valor original
  * @param {number} percentual desconto, de 0 a 100
- * @returns {number} valor com desconto
+ * @returns {number} valor com desconto, arredondado em centavos
  */
 export function aplicarDesconto(valor, percentual) {
-  return valor - (valor * percentual) / 100;
+  if (percentual < 0 || percentual > 100) {
+    throw new RangeError('O desconto deve ficar entre 0 e 100%');
+  }
+  return Math.round((valor - (valor * percentual) / 100) * 100) / 100;
 }

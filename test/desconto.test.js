@@ -9,3 +9,12 @@ test('aplica desconto percentual', () => {
 test('desconto zero mantém o valor', () => {
   assert.equal(aplicarDesconto(99.9, 0), 99.9);
 });
+
+test('arredonda em centavos', () => {
+  assert.equal(aplicarDesconto(10, 33), 6.7);
+});
+
+test('recusa desconto fora de 0 a 100%', () => {
+  assert.throws(() => aplicarDesconto(100, 120), RangeError);
+  assert.throws(() => aplicarDesconto(100, -5), RangeError);
+});
